@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Batool ❤️</title>
+
+<style>
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial, sans-serif;
+overflow:hidden;
+padding:20px;
+}
+
+.card{
+background:#fff;
+padding:30px 25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+width:100%;
+max-width:380px;
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#e91e63;
+font-size:28px;
+margin-bottom:20px;
+}
+
+.buttons{
+position:relative;
+height:80px;
+}
+
+button{
+padding:12px 24px;
+font-size:16px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.yes{
+background:#e91e63;
+color:white;
+}
+
+.no{
+background:#ddd;
+position:absolute;
+right:0;
+}
+
+.msg{
+margin-top:15px;
+color:#e91e63;
+font-size:16px;
+min-height:22px;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+color:#ff4d6d;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Laptop / large screens */
+@media (min-width: 768px){
+h1{font-size:34px;}
+button{font-size:18px;padding:14px 28px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>💖 Batool 💖<br>Will You Be My Valentine?</h1>
+
+<div class="buttons">
+<button class="yes" onclick="yes()">Yes 💕</button>
+<button class="no" id="noBtn">No 🙈</button>
+</div>
+
+<div class="msg" id="msg"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const msgBox = document.getElementById("msg");
+
+const messages = [
+"Batool 😅 NO allowed nahi",
+"Thora sa pyaar kar lo 🥺",
+"Dil already maan chuka hai ❤️",
+"Itni sakhti achi nahi 😏",
+"Bas YES hi option hai 💘",
+"Smile karo Batool 😍"
+];
+
+let msgIndex = 0;
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function moveNo(){
+const x = Math.random()*200 - 100;
+const y = Math.random()*120 - 60;
+noBtn.style.transform = `translate(${x}px, ${y}px)`;
+msgBox.innerText = messages[msgIndex];
+msgIndex = (msgIndex + 1) % messages.length;
+}
+
+function yes(){
+document.body.innerHTML = `
+<div style="text-align:center;">
+<h1 style="color:white;font-size:40px;">YAYYYY ❤️😍</h1>
+<p style="color:white;font-size:22px;">
+Batool 💖<br><br>
+Tum meri Valentine ho 🥰<br>
+Yeh sirf ek question nahi tha,<br>
+yeh dil ka faisla tha ❤️🌹
+</p>
+<p style="color:white;font-size:18px;">
+Happy Valentine’s Day 💌
+</p>
+</div>`;
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
